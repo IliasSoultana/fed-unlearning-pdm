@@ -1,8 +1,13 @@
 # fed-unlearning-pdm
 
 Anomaly detection on the NASA C-MAPSS turbofan data with an autoencoder,
-trained by 8 factories together without a server, and how to remove one of
-them from the model again without retraining from zero.
+trained by 8 simulated factories together without a server, and how to remove
+one of them from the model again without retraining from zero.
+
+Everything here is a simulation in one process: the "factories" are the NASA
+engines split into 8 groups, and C-MAPSS itself is simulated engine data. It's
+meant to compare unlearning methods under controlled conditions, not to show a
+deployable system.
 
 The autoencoder only sees normal sensor windows (30 cycles, 14 sensors) during
 training. A window it can't reconstruct well is flagged as a fault, the
@@ -15,8 +20,8 @@ everywhere. There's no server, every peer sends its update to
 all others and everyone applies the same average. Each peer keeps its own
 history: the updates it sent and a copy of the shared model after each round.
 
-Factory 3 has a broken sensor, its fault periods ended up in the data as normal
-operation. That makes the shared model worse at spotting faults (test AUC
+Factory 3 gets a simulated broken sensor: its fault windows are put into its
+training data as if they were normal operation. That makes the shared model worse at spotting faults (test AUC
 0.94 to about 0.86). At some point that's noticed and factory 3 has to go.
 
 The idea comes from [DeFedOblivio](https://www.isst.fraunhofer.de/en/departments/industrial-manufacturing/projects/DeFedOblivio.html)
@@ -111,7 +116,8 @@ gives a guarantee.
 
 Every round is written into a hash-chained log, one copy per peer (round,
 participants, sha256 of every update and of the resulting model). Removal
-requests go through a vote of the other peers, 2/3 needed:
+requests go through a vote of the other peers, 2/3 needed. Results from a
+single 20-round run with factory 3 joining at round 10:
 
 - factory 3 leaves voluntarily: approved 7/7
 - factory 0 reports factory 3 as faulty: approved 7/7. Every voter checks it
@@ -150,7 +156,7 @@ everyone is still there, not for a partner that already left.
 - a hybrid of replay and federaser (calibrate every 4th round, replay the rest)
   was not better than plain replay, removed it.
 - median aggregation already blocks most of factory 3's damage without any
-  unlearning (AUC 0.888 vs 0.851 with plain averaging, 20 rounds). Unlearning
+  unlearning (AUC 0.888 vs 0.851 with plain averaging, single 20-round run). Unlearning
   is still needed when a partner leaves or data must be deleted, but it's a
   good baseline.
 - everything runs in one process. No real network, no signed votes, peers
