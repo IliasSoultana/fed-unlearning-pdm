@@ -1,0 +1,28 @@
+seed 0 join 0 done in 339.1s
+seed 0 join 10 done in 438.8s
+seed 0 join 30 done in 374.6s
+seed 1 join 0 done in 390.9s
+seed 1 join 10 done in 318.1s
+seed 1 join 30 done in 168.1s
+seed 2 join 0 done in 453.6s
+seed 2 join 10 done in 299.5s
+seed 2 join 30 done in 240.1s
+                   auc  auc_FD001  auc_FD003  local_epochs      secs  mia_healthy_3_gap  mia_faults_3_gap
+join method                                                                                              
+0    with_bad   0.8549     0.8969     0.8336         960.0  121.0359             0.0359           -0.0083
+     retrain    0.9384     0.9811     0.9104         840.0  106.5328             0.0000            0.0000
+     rollback   0.9384     0.9811     0.9104         840.0  137.0204             0.0000            0.0000
+     federaser  0.9442     0.9893     0.9134         140.0   19.9115             0.0041            0.0040
+     replay     0.9572     0.9944     0.9281          63.0    8.4432            -0.0127            0.0074
+10   with_bad   0.8616     0.9051     0.8415         930.0  122.6652             0.0322           -0.0111
+     retrain    0.9384     0.9811     0.9104         840.0  119.3990             0.0000            0.0000
+     rollback   0.9384     0.9811     0.9104         630.0   80.0319             0.0000            0.0000
+     federaser  0.9454     0.9892     0.9154         105.0   19.9608             0.0025            0.0040
+     replay     0.9555     0.9938     0.9271          63.0    8.3603            -0.0131            0.0054
+30   with_bad   0.8880     0.9343     0.8631         870.0  115.4547             0.0182           -0.0177
+     retrain    0.9384     0.9811     0.9104         840.0  107.3044             0.0000            0.0000
+     rollback   0.9384     0.9811     0.9104         210.0   25.4771             0.0000            0.0000
+     federaser  0.9483     0.9892     0.9207          35.0    4.4828             0.0018            0.0109
+     replay     0.9455     0.9868     0.9172          63.0    6.5588            -0.0039            0.0054
+wrote results/results.csv
+plots in results
